@@ -1,0 +1,10 @@
+﻿categorie_achat,criticite,delai_ref_jours,taux_defaut_ref_pct,exigence_certif
+Matieres premieres,Elevee,35,6.0,Oui
+Composants electroniques,Elevee,50,8.0,Oui
+Emballages,Faible,18,3.5,Non
+Prestations IT,Moyenne,28,5.0,Oui
+Transport / logistique,Moyenne,22,4.5,Non
+Equipements industriels,Elevee,70,7.0,Oui
+Fournitures de bureau,Faible,12,2.5,Non
+Maintenance / services,Moyenne,26,4.0,Non
+Sous-traitance production,Elevee,55,7.5,Oui

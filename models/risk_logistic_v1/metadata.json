@@ -1,0 +1,88 @@
+{
+  "name": "risk_logistic_v1",
+  "sha256": "fc3dc86482aba019d428ba6938d8d916c80d95698903931b74b4a599c2e32904",
+  "inputs": [
+    "sante_financiere_note",
+    "dependance_ca_pct",
+    "retards_livraison_passes_pct",
+    "taux_defaut_qualite_pct",
+    "note_audit_fournisseur",
+    "capacite_production",
+    "chiffre_affaires_keur",
+    "volume_annuel_keur",
+    "nb_litiges_12m",
+    "nb_commandes_12m",
+    "delai_paiement_convenu_jours",
+    "anciennete_calculee_ans",
+    "taille_fournisseur",
+    "categorie_achat",
+    "pays_siege",
+    "commentaire_theme",
+    "certifie_iso"
+  ],
+  "training_rows": 4000,
+  "data": {
+    "version": "gold_v2",
+    "files": {
+      "features.parquet": "d241a55cd6aeee819363bd80bd7b6444d92d99afefb1b6c552663de8fcaea1d4",
+      "outcomes.parquet": "b5314cb9728348500eda12137a61cbc92ca211315a1ea892368f81f628009c56"
+    }
+  },
+  "model": {
+    "family": "logistic_regression",
+    "C": 0.06951927961775606,
+    "penalty": "l1",
+    "weights": null
+  },
+  "cv": {
+    "pr_auc": [
+      0.7298007135526526,
+      0.023807672279429964
+    ],
+    "roc_auc": [
+      0.8638730265095033,
+      0.012480792872788572
+    ],
+    "precision_at_k": [
+      0.9207547169811321,
+      0.04883841171903691
+    ]
+  },
+  "random_seed": 42,
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "transfer_learning": "not applicable: tabular data of this panel, no pretrained model",
+  "target": "risque_defaut",
+  "output": "probability of risk (calibrated, P4.11)",
+  "decision_rule": {
+    "rank_by": "expected_loss = probability x miss cost of the category",
+    "audits_per_review": 330.0,
+    "panel_size": 5000,
+    "audit_share": 0.066,
+    "miss_cost_eur": {
+      "critical": 966906.4748201439,
+      "other": 12744.01473296501
+    },
+    "monitoring_capacity": {
+      "manual": 231.0,
+      "automated": 924.0
+    },
+    "decision": "human: the score proposes, the buyer decides and motivates"
+  },
+  "cost": {
+    "step": "final refit \u00b7 risk_logistic_v1",
+    "seconds": 0.023412749986164272,
+    "kwh": 8.610933825063208e-10,
+    "grams_co2": 4.8254812062271716e-08,
+    "cpu_method": "cpu_load",
+    "reference_watts": 85,
+    "generic_reference": true,
+    "country": "France",
+    "scoring_seconds": 0.00534854200668633,
+    "scored_rows": 4000
+  }
+}

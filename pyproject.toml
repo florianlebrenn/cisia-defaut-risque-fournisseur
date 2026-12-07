@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "risque-fournisseur"
+version = "0.1.0"
+description = "Supplier default risk scoring for purchasing panel reviews"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "alembic>=1.13",
+    "joblib>=1.6",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "psycopg[binary]>=3.2",
+    "pyarrow>=21,<26",  # mlflow 3.16 requires pyarrow < 26
+    "pydantic-settings>=2.3",
+    "scikit-learn>=1.5",
+    "scipy>=1.18.1",
+    "sqlalchemy>=2.0",
+    "typer>=0.15",
+]
+
+[project.scripts]
+risque-fournisseur = "risque_fournisseur.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "black>=24.0",
+    "pre-commit>=3.7",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "dvc>=3.67.1",
+    "codecarbon>=3.3.2",
+    "httpx>=0.27",
+]
+# The notebook's analysis libraries: never in the API image (plans/021, D3).
+notebook = [
+    "huggingface-hub>=1.32",
+    "matplotlib>=3.9",
+    "shap>=0.52",
+    "xgboost>=3.4.1",
+]
+stack = [
+    "mlflow==3.16.0",
+]
+api = [
+    "fastapi>=0.139,<0.151",  # prefect 3.9 caps FastAPI: its server breaks on later versions
+    "prometheus-fastapi-instrumentator>=7.0",
+    "uvicorn>=0.30",
+]
+flow = [
+    "prefect>=3.9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/risque_fournisseur"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = [".venv", "dist", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Alembic migrations: generated table definitions, reviewed by hand, long lines kept readable.
+"migrations/versions/*" = ["E501"]
+
+[tool.black]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

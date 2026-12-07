@@ -1,0 +1,75 @@
+{
+  "name": "delay_ridge_v1",
+  "sha256": "a9b55ce3b027da2acc16d64c061666ceeb4ecce749af406d2994a556f81eafb0",
+  "inputs": [
+    "sante_financiere_note",
+    "dependance_ca_pct",
+    "retards_livraison_passes_pct",
+    "taux_defaut_qualite_pct",
+    "note_audit_fournisseur",
+    "capacite_production",
+    "chiffre_affaires_keur",
+    "volume_annuel_keur",
+    "nb_litiges_12m",
+    "nb_commandes_12m",
+    "delai_paiement_convenu_jours",
+    "anciennete_calculee_ans",
+    "taille_fournisseur",
+    "categorie_achat",
+    "pays_siege",
+    "commentaire_theme",
+    "certifie_iso"
+  ],
+  "training_rows": 4000,
+  "data": {
+    "version": "gold_v2",
+    "files": {
+      "features.parquet": "d241a55cd6aeee819363bd80bd7b6444d92d99afefb1b6c552663de8fcaea1d4",
+      "outcomes.parquet": "b5314cb9728348500eda12137a61cbc92ca211315a1ea892368f81f628009c56"
+    }
+  },
+  "model": {
+    "family": "ridge",
+    "alpha": 12.742749857031322
+  },
+  "cv": {
+    "mae": [
+      11.86494957830195,
+      0.3719210710773656
+    ],
+    "rmse": [
+      14.781701530633597,
+      0.31742852521486603
+    ],
+    "r2": [
+      0.5066776142673076,
+      0.01960068359221556
+    ]
+  },
+  "random_seed": 42,
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "transfer_learning": "not applicable: tabular data of this panel, no pretrained model",
+  "target": "delai_livraison_moyen_jours",
+  "output": "expected delivery time (days)",
+  "bounds_days": [
+    1,
+    120
+  ],
+  "cost": {
+    "step": "final refit \u00b7 delay_ridge_v1",
+    "seconds": 0.01005366607569158,
+    "kwh": 6.308154358218114e-10,
+    "grams_co2": 3.5350266208018495e-08,
+    "cpu_method": "cpu_load",
+    "reference_watts": 85,
+    "generic_reference": true,
+    "country": "France",
+    "scoring_seconds": 0.004047832917422056,
+    "scored_rows": 4000
+  }
+}

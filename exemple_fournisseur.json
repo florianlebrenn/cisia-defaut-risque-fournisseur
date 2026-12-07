@@ -1,0 +1,19 @@
+{
+  "sante_financiere_note": 54.1,
+  "dependance_ca_pct": null,
+  "retards_livraison_passes_pct": 45.8,
+  "taux_defaut_qualite_pct": 5.9,
+  "note_audit_fournisseur": 69.4,
+  "capacite_production": 47.9,
+  "chiffre_affaires_keur": 19867.1,
+  "volume_annuel_keur": 2672.0,
+  "nb_litiges_12m": 5,
+  "nb_commandes_12m": 31,
+  "delai_paiement_convenu_jours": 59,
+  "anciennete_calculee_ans": 1.19,
+  "taille_fournisseur": "PME",
+  "categorie_achat": "Sous-traitance production",
+  "pays_siege": "UE",
+  "commentaire_theme": "retards",
+  "certifie_iso": false
+}
