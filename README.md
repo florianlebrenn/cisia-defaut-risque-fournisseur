@@ -22,6 +22,13 @@ d'intelligence artificielle », LE BRENN Florian, décembre 2026.
 
 Chaque image du support porte une étiquette **« Fig. N · chemin »** : le chemin est celui du fichier dans ce dépôt (par exemple `schemas/02_architecture_globale.png`), pour l'ouvrir en pleine résolution.
 
+## Modification après la remise
+
+- **17/12/2026**, `support_soutenance.pdf`, page 1 seulement : le logo vertical de la couverture s'affichait
+  mal dans Aperçu (macOS) et dans les lecteurs PDF mobiles ; il est désormais une image déjà découpée. Texte,
+  chiffres et autres pages inchangés. Le support remis le 07/12/2026 reste dans l'historique de ce dépôt
+  (commit `b2498c7`).
+
 ## Utiliser un modèle
 
 Le fichier `model.joblib` contient la préparation des données et le modèle ; il s'appuie sur le package
